@@ -1,0 +1,11 @@
+# Interview preparation
+- Why LangGraph? Explicit state, conditional routing and resumable checkpoints.
+- How does interrupt work? The graph returns a pause payload; Command(resume=answer) on the same thread resumes the node.
+- Why Pydantic? Schema validation rather than fragile free-text parsing.
+- Why batches? Bound model context and isolate failed batches.
+- Why compute metrics in Python? Reproducible counts and quantiles rather than model arithmetic.
+- Why two retries? Bounded cost and latency.
+- What does confidence mean? Sample-size heuristic, not a probability of correctness.
+- Can postings measure talent supply? No. Outlook is provisional.
+- What happens on restart? MemorySaver loses in-process checkpoints.
+- What remains? Live verification, robust mixed-unit salary normalization, persistent memory and parallel analysis.

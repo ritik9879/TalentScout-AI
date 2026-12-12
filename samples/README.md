@@ -1,0 +1,1 @@
+Run `python run_samples.py` with working credentials to generate clear and ambiguous sample folders. No fabricated market briefs are included. Verify the clear run skips clarification and the ambiguous run pauses; inspect errors and evidence before submission.

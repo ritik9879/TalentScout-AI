@@ -1,0 +1,29 @@
+.env
+__pycache__/
+.pytest_cache/
+.venv/
+# API Keys and Secrets
+.env
+.env.*
+!.env.example
+
+# Virtual Environment
+.venv/
+venv/
+
+# Python Cache
+__pycache__/
+*.pyc
+.pytest_cache/
+
+# Mac System Files
+.DS_Store
+
+# Streamlit Secrets
+.streamlit/secrets.toml
+
+# Logs
+*.log
+
+# Assessment Documents
+*.pdf
