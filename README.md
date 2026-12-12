@@ -1,27 +1,468 @@
-# TalentScout AI 2.0
-Groq-powered hiring research agent using LangGraph, LangChain, Adzuna and Streamlit. No OpenAI account required. The default GPT-OSS model is hosted by Groq.
+# ⚡ TalentScout AI v2.1
 
-## Setup (Python 3.11 or 3.12)
+### Human-in-the-Loop AI Agent for Talent Market Intelligence
+
+![Python](https://img.shields.io/badge/Python-3.11%20%7C%203.12-blue)
+![LangGraph](https://img.shields.io/badge/LangGraph-Agentic_AI-green)
+![LangChain](https://img.shields.io/badge/LangChain-LLM_Framework-orange)
+![Groq](https://img.shields.io/badge/Groq-GPT_OSS-red)
+![Streamlit](https://img.shields.io/badge/Streamlit-Dashboard-FF4B4B)
+![Tests](https://img.shields.io/badge/Tests-9%2F9_Passed-brightgreen)
+![Version](https://img.shields.io/badge/Version-2.1-blueviolet)
+
+## 📌 Project Overview
+
+TalentScout AI is an agentic AI-powered talent market
+intelligence platform that transforms natural-language
+hiring requests into structured, evidence-backed
+market research reports.
+
+The system combines real-world job postings from
+Adzuna with LLM-powered analysis using Groq,
+LangChain and LangGraph.
+
+Unlike a traditional chatbot, TalentScout AI follows
+a structured workflow involving clarification,
+search planning, human approval, data collection,
+analysis and report generation.
+
+## 🎯 Problem Statement
+
+Recruiters and hiring teams often spend significant
+time manually researching job markets, identifying
+required skills, analysing salary expectations and
+understanding employer demand.
+
+TalentScout AI automates this research process while
+keeping humans involved in important decisions.
+
+## 🚀 Key Features
+
+- Natural-language hiring requests
+- Intelligent clarification of ambiguous requirements
+- AI-generated search strategy
+- Human-in-the-loop approval
+- Live job data collection using Adzuna API
+- Job relevance analysis
+- Duplicate job detection
+- Skill extraction and normalization
+- Employer demand analysis
+- Salary normalization and statistical analysis
+- Evidence-backed hiring recommendations
+- Confidence indicators
+- API rate-limit handling
+- Interactive Streamlit dashboard
+- JSON and Markdown report export
+- Agent execution history
+
+## 🏗️ System Architecture
+
+```mermaid
+flowchart TD
+    A[User Hiring Request] --> B[Intake Agent]
+    B --> C{Clarification Required?}
+    C -->|Yes| D[Human Clarification]
+    D --> B
+    C -->|No| E[Search Planning]
+    E --> F{Review Enabled?}
+    F -->|Yes| G[Human Approval]
+    F -->|No| H[Adzuna Job Collection]
+    G --> H
+    H --> I[Job Relevance and Skill Extraction]
+    I --> J[Market Analytics]
+    J --> K{Evidence Target Met?}
+    K -->|No - Retry Available| L[Broaden Search]
+    L --> H
+    K -->|Yes or Retry Exhausted| M[Market Brief]
+    M --> N[Streamlit Dashboard]
+    N --> O[JSON and Markdown Export]
+```
+
+## 🧠 Agent Workflow
+
+| Stage | Responsibility |
+|---|---|
+| Intake | Understand the hiring request |
+| Clarification | Resolve missing requirements |
+| Planning | Generate a structured search strategy |
+| Approval | Allow human review and modification |
+| Fetch | Retrieve job postings using Adzuna |
+| Analysis | Extract skills and evaluate relevance |
+| Broadening | Expand search when evidence is insufficient |
+| Brief | Generate the market intelligence report |
+
+The workflow uses LangGraph state management and
+interrupt/resume mechanisms to support human
+interaction during agent execution.
+
+Search broadening is limited to two retries.
+
+## 🛠️ Technology Stack
+
+| Technology | Purpose |
+|---|---|
+| Python | Core application development |
+| LangGraph | Stateful agent orchestration |
+| LangChain | LLM integration and tools |
+| Groq | LLM inference |
+| GPT-OSS-20B | Default language model |
+| Adzuna API | Real-world job market data |
+| Streamlit | Interactive user interface |
+| Pandas | Tabular data presentation |
+| Pytest | Automated unit testing |
+| Git and GitHub | Version control |
+
+## 📂 Project Structure
+
+```text
+TalentScout-AI/
+│
+├── agent.py
+├── app.py
+├── market.py
+├── check_api.py
+├── run_samples.py
+│
+├── tests/
+│   ├── test_market.py
+│   └── test_extra.py
+│
+├── samples/
+│   └── README.md
+│
+├── .env.example
+├── .gitignore
+├── requirements.txt
+├── requirements-lock.txt
+├── test-results.txt
+├── README.md
+├── WRITEUP.md
+├── DEMO.md
+└── INTERVIEW.md
+```
+
+## ⚙️ Installation and Setup
+
+### 1. Clone the Repository
+
+```bash
+git clone https://github.com/ritik9879/TalentScout-AI.git
+cd TalentScout-AI
+```
+
+### 2. Create a Virtual Environment
+
+Python 3.11 or 3.12 is recommended.
+
 ```bash
 python -m venv .venv
+```
+
+macOS/Linux:
+
+```bash
 source .venv/bin/activate
-pip install -r requirements.txt
+```
+
+Windows PowerShell:
+
+```powershell
+.venv\Scripts\Activate.ps1
+```
+
+### 3. Install Dependencies
+
+```bash
+python -m pip install -r requirements.txt
+```
+
+### 4. Configure Environment Variables
+
+macOS/Linux:
+
+```bash
 cp .env.example .env
 ```
-Fill `.env` with fresh Groq and Adzuna credentials from https://console.groq.com/keys and https://developer.adzuna.com/. Never commit `.env`. Then:
+
+Windows PowerShell:
+
+```powershell
+Copy-Item .env.example .env
+```
+
+Add your own API credentials to the `.env` file:
+
+```env
+GROQ_API_KEY=your_groq_api_key
+GROQ_MODEL=openai/gpt-oss-20b
+GROQ_TPM_BUDGET=6000
+
+ADZUNA_APP_ID=your_adzuna_app_id
+ADZUNA_APP_KEY=your_adzuna_app_key
+```
+
+Obtain credentials from:
+
+- Groq: https://console.groq.com/keys
+- Adzuna: https://developer.adzuna.com/
+
+Never commit actual API credentials to GitHub.
+
+An OpenAI API account is not required because the
+default GPT-OSS model is hosted through Groq.
+
+### 5. Verify API Configuration
+
 ```bash
 python check_api.py
-streamlit run app.py
-python -m pytest -q
+```
+
+### 6. Run the Application
+
+```bash
+python -m streamlit run app.py
+```
+
+Open the application in your browser:
+
+http://localhost:8501
+
+## 💬 Example Hiring Request
+
+> Analyse the hiring market for Data Analysts in
+> Bangalore over the last 30 days. Identify relevant
+> employers, required skills and advertised salary
+> information.
+
+The agent generates a structured search plan,
+requests approval when enabled, retrieves job
+postings and produces a market intelligence report.
+
+## 📊 Observed Execution Results
+
+The following results were observed during a local
+application run using the configured Groq and
+Adzuna APIs.
+
+| Metric | Observed Result |
+|---|---|
+| Search role | Data Analyst |
+| Location | Bangalore, India |
+| Search period | 30 days |
+| Relevant postings | 16 |
+| Recent postings | 15 |
+| Salary disclosure | 12.5% |
+| Salary sample | 2 postings |
+| Median annual salary midpoint | INR 10,25,000 |
+| Hiring outlook | Undetermined |
+
+These results represent a specific execution sample,
+not the entire hiring market. Results may change
+with search parameters and API availability.
+
+The salary sample was insufficient to establish a
+reliable recommended salary band.
+
+Job advertisements provide evidence of hiring demand,
+but do not independently establish candidate supply
+or hiring difficulty.
+
+## 📈 Market Intelligence Dashboard
+
+The Streamlit application provides five primary
+analysis sections:
+
+### Market Brief
+
+Displays the market summary, salary statistics,
+hiring recommendations and evidence limitations.
+
+### Skills
+
+Visualizes the frequency of extracted skills
+across relevant job postings.
+
+### Employers
+
+Identifies employers represented in the retrieved
+job postings and their posting frequencies.
+
+### Evidence
+
+Displays source job postings and their associated
+metadata for transparency and verification.
+
+### Run Notes
+
+Displays execution steps, assumptions, retries,
+errors and evidence-target status.
+
+## 🧮 Salary Analysis Methodology
+
+The system calculates annual salary midpoints
+using advertised minimum and maximum salaries.
+
+Annual midpoint = (Minimum salary + Maximum salary) / 2
+
+Salary normalization:
+
+| Salary Period | Annual Multiplier |
+|---|---:|
+| Annual | 1 |
+| Monthly | 12 |
+| Weekly | 52 |
+| Hourly | 2080 |
+
+Predicted, incomplete and invalid salary values
+are excluded from statistical calculations.
+
+The system reports median salary, middle-50%
+interval and salary disclosure rate when supported
+by available evidence.
+
+## 👤 Human-in-the-Loop
+
+Human interaction is incorporated into the workflow
+through:
+
+- Clarification of ambiguous hiring requests
+- Review of AI-generated search strategies
+- Modification of search parameters
+- Approval before job collection when enabled
+
+LangGraph MemorySaver provides in-process
+checkpointing to support workflow interruption
+and resumption.
+
+InMemoryStore maintains the approval preference
+across runs within the same session.
+
+Memory is not durable across application restarts.
+
+## 🛡️ Reliability and Error Handling
+
+The application includes mechanisms for:
+
+- API rate-limit handling
+- Bounded search retries
+- Duplicate job removal
+- Invalid salary filtering
+- Partial-result reporting
+- Evidence-target warnings
+- Confidence indicators
+- Execution error tracking
+
+Unverified postings are excluded when analysis
+cannot be completed.
+
+The system avoids presenting insufficient evidence
+as a definitive market conclusion.
+
+## 🧪 Testing
+
+Run the automated unit tests:
+
+```bash
+python -m pytest tests/ -v
+```
+
+### Observed Test Results
+
+| Test Case | Result |
+|---|---|
+| Hourly and monthly salary normalization | PASS |
+| Invalid salary period | PASS |
+| Distinct job IDs | PASS |
+| Large batch metrics | PASS |
+| Empty dataset | PASS |
+| Duplicate detection | PASS |
+| Skills and salary analysis | PASS |
+| Predicted salary exclusion | PASS |
+| Confidence classification | PASS |
+
+```text
+9 passed in 0.02s
+```
+
+All nine unit tests passed during local execution
+using Python 3.12.7 on macOS.
+
+These tests cover market analytics and data
+processing. They do not constitute comprehensive
+end-to-end or live API integration testing.
+
+Detailed results are available in
+[test-results.txt](test-results.txt).
+
+## 📤 Report Generation
+
+The application supports:
+
+- JSON reports for structured data consumption
+- Markdown reports for human-readable documentation
+
+To generate sample reports locally:
+
+```bash
 python run_samples.py
 ```
-The sample runner prompts for clarification and writes actual JSON/Markdown locally. Inspect evidence and errors before submitting. No live samples are bundled because credentials were not available.
 
-## Architecture
-START → intake → clarify (interrupt, resume on same thread, return to intake) or plan → optional approval interrupt → fetch (model-bound tool) → analyse → broaden (max twice) or brief → END. State includes request, intake, questions, answers, plan, postings, retries, errors, analysis and brief. MemorySaver checkpoints are in-process. The sidebar stores the approval preference in a LangGraph InMemoryStore across runs in the same session; it is not durable across restarts.
+The sample runner may request clarification before
+generating reports.
 
-## Limitations
-Job counts are retrieved relevant unique IDs, not total market vacancies. No candidate supply data; outlook is directional and a zero-evidence outlook is explicitly a placeholder. Salary midpoint quartiles use annual local currency, assuming annual when the provider omits period; explicit hourly/monthly/weekly rates use 2080/12/52 multipliers. Predicted and invalid salaries excluded. No currency conversion. LLM extraction can misclassify or omit skills. Batch analysis is sequential (12 postings per call), not Send API parallelism. Free API limits may constrain large runs. The app and graph could not be executed in the build environment because dependencies could not be downloaded (DNS failure). Offline metric tests and Python compilation were run. Deployment and recorded demo remain user tasks.
+Review source evidence, assumptions and errors before
+using or publishing generated reports.
 
-## Submission
-Create a public GitHub repository, commit code and verified samples, include WRITEUP.md and record a 2–3 minute walkthrough using DEMO.md. Do not include the confidential assessment PDF or credentials. Check provider terms before publishing job descriptions; redact unnecessary description text from public samples.
+## 🔒 Security and Privacy
+
+- API credentials are stored in environment variables.
+- The `.env` file is excluded from version control.
+- Virtual environments and cache files are excluded.
+- Confidential assessment documents must not be published.
+- Public samples should comply with data-provider terms.
+- Unnecessary job description text should be redacted.
+
+## ⚠️ Limitations
+
+- Retrieved postings do not represent total market vacancies.
+- Candidate supply data is not available.
+- Salary disclosure may be limited.
+- Missing salary periods are assumed to be annual.
+- Currency conversion is not implemented.
+- LLM-based extraction may misclassify or omit skills.
+- Batch analysis is sequential, not Send API parallelism.
+- Free-tier API limits can constrain larger searches.
+- Checkpoint memory is not persistent across restarts.
+- Live results depend on external API availability.
+
+## 🔮 Future Enhancements
+
+- Persistent database-backed agent memory
+- Additional job market data sources
+- Parallel job analysis
+- Advanced caching and rate-limit management
+- Historical hiring trend analysis
+- Multi-location market comparison
+- PDF report generation
+- Cloud deployment
+
+## 📚 Additional Documentation
+
+- [Technical Write-up](WRITEUP.md)
+- [Demo Walkthrough](DEMO.md)
+- [Test Results](test-results.txt)
+- [Sample Reports Guide](samples/README.md)
+
+## 👨‍💻 Author
+
+**Ritik Raj**
+
+Computer Science and Engineering
+
+- GitHub: https://github.com/ritik9879
+- LinkedIn: https://www.linkedin.com/in/ritik-raj-b201ab25b/
+
+---
+
+TalentScout AI v2.1 — Evidence-backed talent market
+intelligence with human oversight.
