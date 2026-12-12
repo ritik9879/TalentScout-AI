@@ -70,10 +70,10 @@ flowchart TD
     G --> H
     H --> I[Job Relevance and Skill Extraction]
     I --> J[Market Analytics]
-    J --> K{Evidence Target Met?}
-    K -->|No - Retry Available| L[Broaden Search]
+    J --> K{Need more evidence and analysis not blocked?}
+    K -->|Yes - Retry Available| L[Broaden Search]
     L --> H
-    K -->|Yes or Retry Exhausted| M[Market Brief]
+    K -->|No or Retry Exhausted| M[Market Brief]
     M --> N[Streamlit Dashboard]
     N --> O[JSON and Markdown Export]
 ```
@@ -95,7 +95,7 @@ The workflow uses LangGraph state management and
 interrupt/resume mechanisms to support human
 interaction during agent execution.
 
-Search broadening is limited to two retries.
+Search broadening is limited to two retries. The fetch node directly invokes the Adzuna tool using the approved plan; it does not require an additional LLM tool-selection call. Analysis stops safely if the provider quota prevents further verification.
 
 ## 🛠️ Technology Stack
 
@@ -126,6 +126,12 @@ TalentScout-AI/
 ├── tests/
 │   ├── test_market.py
 │   └── test_extra.py
+│
+├── screenshots/
+│   ├── 01_homepage.png
+│   ├── 02_market_intelligence.png
+│   ├── 03_skills_analysis.png
+│   └── 04_employer_analysis.png
 │
 ├── samples/
 │   └── README.md
@@ -195,7 +201,7 @@ Add your own API credentials to the `.env` file:
 ```env
 GROQ_API_KEY=your_groq_api_key
 GROQ_MODEL=openai/gpt-oss-20b
-GROQ_TPM_BUDGET=6000
+GROQ_TPM_BUDGET=4000
 
 ADZUNA_APP_ID=your_adzuna_app_id
 ADZUNA_APP_KEY=your_adzuna_app_key
@@ -249,14 +255,14 @@ Adzuna APIs.
 | Search role | Data Analyst |
 | Location | Bangalore, India |
 | Search period | 30 days |
-| Relevant postings | 16 |
-| Recent postings | 15 |
-| Salary disclosure | 12.5% |
-| Salary sample | 2 postings |
-| Median annual salary midpoint | INR 10,25,000 |
+| Relevant postings | 29 |
+| Recent postings | 29 |
+| Salary disclosure | 13.8% |
+| Salary sample | 4 postings |
+| Median annual salary midpoint | INR 15,25,000 |
 | Hiring outlook | Undetermined |
 
-These results represent a specific execution sample,
+Observed locally on 12 December 2026. These results represent a specific execution sample,
 not the entire hiring market. Results may change
 with search parameters and API availability.
 
@@ -297,12 +303,28 @@ metadata for transparency and verification.
 Displays execution steps, assumptions, retries,
 errors and evidence-target status.
 
+## 🖼️ Application Screenshots
+
+### Home page
+![Application homepage](screenshots/01_homepage.png)
+
+### Market intelligence report
+![Market intelligence dashboard](screenshots/02_market_intelligence.png)
+
+### Skills analysis
+![Skills analysis](screenshots/03_skills_analysis.png)
+
+### Employer analysis
+![Employer analysis](screenshots/04_employer_analysis.png)
+
+The source-evidence view is available in the running application. Raw posting screenshots and exported reports should only be published after checking provider terms and redacting sensitive or unnecessary content.
+
 ## 🧮 Salary Analysis Methodology
 
 The system calculates annual salary midpoints
 using advertised minimum and maximum salaries.
 
-Annual midpoint = (Minimum salary + Maximum salary) / 2
+Annual midpoint = ((Minimum salary + Maximum salary) / 2) × annualization multiplier
 
 Salary normalization:
 
@@ -343,7 +365,10 @@ Memory is not durable across application restarts.
 
 The application includes mechanisms for:
 
-- API rate-limit handling
+- Bounded API retries with exponential backoff and Retry-After handling
+- Local token-budget throttling and adaptive batch sizing
+- HTTP 429 diagnostics to distinguish daily and minute limits
+- In-process structured-response caching
 - Bounded search retries
 - Duplicate job removal
 - Invalid salary filtering
@@ -381,7 +406,7 @@ python -m pytest tests/ -v
 | Confidence classification | PASS |
 
 ```text
-9 passed in 0.02s
+9 passed
 ```
 
 All nine unit tests passed during local execution
@@ -431,7 +456,7 @@ using or publishing generated reports.
 - Currency conversion is not implemented.
 - LLM-based extraction may misclassify or omit skills.
 - Batch analysis is sequential, not Send API parallelism.
-- Free-tier API limits can constrain larger searches.
+- Free-tier API limits can constrain larger searches. Daily quota exhaustion was observed during testing; retries and throttling do not increase provider quotas.
 - Checkpoint memory is not persistent across restarts.
 - Live results depend on external API availability.
 

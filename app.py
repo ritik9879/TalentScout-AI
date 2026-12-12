@@ -125,7 +125,7 @@ st.markdown("""
 
 <div class="hero">
     <small>AI-POWERED TALENT INTELLIGENCE</small>
-    <h1>🔎 TalentScout AI 2.0</h1>
+    <h1>🔎 TalentScout AI 2.1</h1>
     <p>
         Evidence-backed hiring intelligence powered by
         LangGraph, Groq and Adzuna.
