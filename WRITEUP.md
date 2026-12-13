@@ -1,8 +1,58 @@
-# Technical write-up — TalentScout AI 2.0
-**Architecture:** A typed LangGraph state separates intake, planning, fetching, analysis and reporting. Conditional routing handles clarification and insufficient relevant postings. Groq ChatGroq binds the Adzuna tool and uses Pydantic structured responses. Deterministic Python computes counts, salary quartiles and normalized skill frequencies from extracted evidence.
+# Technical Write-up — TalentScout AI v2.1
 
-**Human-in-the-loop:** The clarification and optional approval nodes call interrupt(). The UI retains the thread ID and resumes with Command(resume=...). MemorySaver retains checkpoints within the process. A session-scoped InMemoryStore remembers the approval preference across runs.
+## Architecture
 
-**Failure modes:** Missing credentials stop the UI before graph initialization. Provider errors may limit evidence; search retries are bounded. Missing or predicted salaries are excluded; hourly and monthly rates are annualized with explicit assumptions. LLM relevance and skill extraction can be wrong. Job ads are not a measure of candidate supply, so outlook is provisional. Confidence thresholds (15 and 50 observations) are heuristic sample-size indicators, not statistical guarantees. No live API or graph verification was possible in the build environment; offline tests cover market computations only.
+TalentScout AI is an evidence-backed hiring market research agent developed using Python, LangGraph, LangChain, Groq, Adzuna and Streamlit.
 
-**Next:** Verify live clear and ambiguous runs, add graph integration tests and parallel Send analysis, durable storage, currency conversion and calibrated outlook using independent supply data.
+The system uses a typed LangGraph state to manage request intake, clarification, search planning, human approval, job retrieval, relevance analysis and report generation.
+
+## Human-in-the-Loop
+
+The agent identifies ambiguous hiring requests and pauses execution using LangGraph interrupts. Users can provide clarification, review search strategies and approve search plans before job retrieval.
+
+MemorySaver maintains workflow checkpoints within the running process, while InMemoryStore maintains session-level approval preferences.
+
+## Tool Calling and Validation
+
+The Groq language model selects the bound Adzuna search tool. Generated arguments are validated against the approved search plan. A direct fallback mechanism is available when valid model-generated tool calls cannot be obtained.
+
+Search retries are bounded, and duplicate successful searches are prevented.
+
+## Evidence-Based Analysis
+
+The system analyses retrieved job postings, extracts relevant skills and calculates market metrics using deterministic Python functions.
+
+Salary analysis excludes predicted and invalid salary values. Available salary periods are normalized to annual values.
+
+## Testing and Validation
+
+- All 11 automated tests passed, including nine market computation tests and two Narrative regression tests.
+- Live Groq and Adzuna integration was demonstrated.
+- Model-driven tool execution was verified.
+- Ambiguous request clarification and workflow resumption were demonstrated.
+- Empty-result report generation was demonstrated without the previous Narrative validation crash.
+
+## Deployment
+
+The application is hosted using Streamlit Community Cloud.
+
+Source code: https://github.com/ritik9879/TalentScout-AI
+
+Live application: https://talentscout-ai-ttgihqwkyhavap282wylqv.streamlit.app/
+
+## Limitations
+
+Job advertisements measure advertised demand rather than candidate supply. Therefore, hiring outlook is reported as Undetermined, which intentionally differs from the assessment's three outlook categories.
+
+LLM-based relevance classification and skill extraction may contain errors. Salary confidence depends on available evidence. Provider rate limits can restrict analysis completeness.
+
+Search retries preserve the approved search window and advance pagination. Workflow checkpoints are not durable across process restarts.
+
+## Future Enhancements
+
+- Comprehensive automated graph integration tests.
+- Automated search-window and pagination regression tests.
+- Parallel batch analysis using LangGraph Send.
+- Persistent checkpoint storage.
+- Independent candidate supply data.
+- Improved relevance classification and confidence calibration.

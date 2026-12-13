@@ -61,12 +61,8 @@ class Batch(BaseModel):
 class Narrative(BaseModel):
     summary: str
     suggested_title: str
-    outlook: Literal[
-        "Favourable",
-        "Competitive",
-        "Hard to fill"
-    ]
-    reason: str
+    outlook: Literal["Favourable", "Competitive", "Hard to fill", "Undetermined"] = "Undetermined"
+    reason: str = "Job postings indicate demand, not candidate supply."
 
 
 class Insight(BaseModel):
@@ -106,6 +102,7 @@ class State(TypedDict, total=False):
     searched: list[str]
     analysed_by_id: dict
     analysis_blocked: bool
+    tool_trace: list[dict]
 
 
 # =========================================================
@@ -241,15 +238,15 @@ def build(llm=None, jobs_tool=None, store=None):
 
     # =====================================================
     # STRUCTURED OUTPUT
-    # FIX: REMOVE FORCED TOOL CALLING
+    # JSON-mode structured output (separate from tool calling)
     # =====================================================
 
     response_cache = {}
     usage = deque()
-    def throttle(instruction):
+    def throttle(instruction, overhead=0):
         # Conservative estimate, not a provider token count.
         budget = min(4000, int(os.getenv("GROQ_TPM_BUDGET", "4000")))
-        estimate = len(instruction.encode("utf-8")) // 2 + 1200
+        estimate = len(instruction.encode("utf-8")) // 2 + 1200 + overhead
         if estimate > budget:
             raise ValueError("Prompt exceeds local token budget")
         while True:
@@ -260,10 +257,10 @@ def build(llm=None, jobs_tool=None, store=None):
                 usage.append((now, estimate))
                 return
             time.sleep(max(0.1, 60 - (now - usage[0][0])))
-    def invoke_with_retry(model, instruction):
+    def invoke_with_retry(model, instruction, overhead=0):
         for attempt in range(5):
             try:
-                throttle(instruction)
+                throttle(instruction, overhead)
                 return model.invoke(instruction)
             except Exception as exc:
                 code = getattr(exc, "status_code", None)
@@ -272,7 +269,7 @@ def build(llm=None, jobs_tool=None, store=None):
                     body = getattr(exc, "body", None)
                     error = body.get("error", body) if isinstance(body, dict) else {}
                     if isinstance(error, dict):
-                        print("GROQ RATE LIMIT DETAILS:", error.get("message", "No message supplied"), flush=True)
+                        print("GROQ RATE LIMIT: HTTP 429", flush=True)
                     for key, value in headers.items():
                         if key.lower().startswith("x-ratelimit") or key.lower() == "retry-after":
                             print(f"{key}: {value}", flush=True)
@@ -326,27 +323,33 @@ def build(llm=None, jobs_tool=None, store=None):
     # =====================================================
 
     def intake(st):
-
+        answers = st.get("answers", [])
+        generic_roles = {"engineer", "developer", "manager", "analyst",
+                         "consultant", "specialist", "executive", "associate", "technician"}
+        original_role = st["request"].split(",", 1)[0].strip().lower()
         prompt = (
-            "Extract the hiring request. "
-            "Ask 1-3 clarification questions if the role "
-            "or location is unclear or country unsupported. "
-            "Do not invent answers. "
-            "Supported country codes: in/us/gb/ca/au. "
-            "\nHiring request: "
-            + st["request"]
-            + "\nPrevious answers: "
-            + json.dumps(st.get("answers", []))
+            "Extract the hiring request accurately. Ask 1-3 clarification questions "
+            "if role or location is unclear or country unsupported. Generic roles "
+            "such as Engineer require specialization. Use previous answers to resolve "
+            "ambiguity; do not repeat resolved questions or invent answers. "
+            "Supported country codes: in/us/gb/ca/au.\nHiring request: "
+            + st["request"] + "\nPrevious answers: " + json.dumps(answers)
         )
-
         x = structured(Intake, prompt)
-
-        return {
-            "intake": x.model_dump(),
-            "questions": (
-                st.get("questions", []) + x.questions
+        role = x.role.strip().lower()
+        if role in generic_roles or (original_role in generic_roles and not answers):
+            question = (
+                "Which engineering specialization are you hiring for (Software, Mechanical, Civil, etc.)?"
+                if role == "engineer" or original_role == "engineer"
+                else "Which specific job specialization are you hiring for?"
             )
-        }
+            if not x.questions:
+                x.questions = [question]
+            elif not answers and original_role in generic_roles:
+                x.questions = [question] + [q for q in x.questions if q != question]
+        x.questions = x.questions[:3]
+        return {"intake": x.model_dump(),
+                "questions": st.get("questions", []) + x.questions}
 
 
     # =====================================================
@@ -469,9 +472,45 @@ def build(llm=None, jobs_tool=None, store=None):
 
         round_no = st.get("retries", 0)
 
-        # Execute the approved plan directly; no extra LLM request.
-        candidates = [{"title": title, "page": round_no + 1}
-                      for title in p["titles"]]
+        # Let the model choose search calls within the approved plan.
+        # Never let generated arguments override the approved scope.
+        trace = list(st.get("tool_trace", []))
+        candidates = []
+        mode = "model"
+        fallback_reason = None
+        page_no = min(10, round_no + 1)
+        try:
+            bound = llm.bind_tools([jobs_tool])
+            prompt = (
+                "Call the bound jobs search tool for the most relevant approved "
+                "titles, in priority order. Use only the exact approved titles, "
+                "location, country, days and page. Do not answer in prose. "
+                "Make one or more calls, at most five.\nApproved scope: "
+                + json.dumps({"titles": p["titles"], "location": p["location"],
+                              "country": country, "days": p["days"], "page": page_no})
+            )
+            response = invoke_with_retry(bound, prompt, overhead=500)
+            for call in getattr(response, "tool_calls", [])[:5]:
+                if call.get("name") != jobs_tool.name:
+                    continue
+                args = call.get("args", {})
+                if not isinstance(args, dict) or args.get("title") not in p["titles"]:
+                    continue
+                if args.get("location") != p["location"] or args.get("country") != country:
+                    continue
+                if args.get("days", 30) != p["days"] or args.get("page", 1) != page_no:
+                    continue
+                candidates.append({"title": args["title"], "page": page_no})
+            if not candidates:
+                fallback_reason = "No valid model tool calls"
+        except Exception as exc:
+            fallback_reason = "Tool selection failed: " + type(exc).__name__
+        if fallback_reason:
+            mode = "fallback"
+            errors.append(fallback_reason)
+            candidates = [{"title": title, "page": page_no} for title in p["titles"]]
+        trace.append({"round": round_no, "mode": mode,
+                      "selected_calls": len(candidates), "reason": fallback_reason})
 
         attempted = 0
 
@@ -516,6 +555,8 @@ def build(llm=None, jobs_tool=None, store=None):
                 continue
 
             attempted += 1
+            event = {"round": round_no, "mode": mode, "params": params, "status": "attempted"}
+            trace.append(event)
 
             try:
 
@@ -525,6 +566,7 @@ def build(llm=None, jobs_tool=None, store=None):
 
                 if result.get("error"):
 
+                    event["status"] = "api_error"
                     errors.append(result["error"])
 
                 else:
@@ -532,9 +574,12 @@ def build(llm=None, jobs_tool=None, store=None):
                     searched.add(key)
 
                     rows.extend(result["rows"])
+                    event["status"] = "success"
+                    event["rows"] = len(result["rows"])
 
             except Exception as exc:
 
+                event["status"] = "exception"
                 errors.append(
                     "Search failed: "
                     + type(exc).__name__
@@ -554,7 +599,8 @@ def build(llm=None, jobs_tool=None, store=None):
         return {
             "postings": dedupe(rows),
             "errors": errors,
-            "searched": sorted(searched)
+            "searched": sorted(searched),
+            "tool_trace": trace
         }
 
 
@@ -640,10 +686,8 @@ def build(llm=None, jobs_tool=None, store=None):
 
         p = st["plan"].copy()
 
-        p["days"] = min(
-            90,
-            p["days"] + 30
-        )
+        # Preserve the approved search window.
+        # Fetch advances pagination on each retry.
 
         return {
             "plan": p,
@@ -681,8 +725,7 @@ def build(llm=None, jobs_tool=None, store=None):
 
             prompt = (
                 "Write a 2-3 sentence talent market "
-                "summary, suggested job title and "
-                "provisional hiring outlook. "
+                "summary and suggested job title. "
                 "Job advertisements measure demand, "
                 "not talent supply. "
                 "Acknowledge this limitation. "
@@ -704,12 +747,7 @@ def build(llm=None, jobs_tool=None, store=None):
                     "Analysis based on available "
                     "postings only."
                 ),
-                suggested_title=st["intake"]["role"],
-                outlook="Competitive",
-                reason=(
-                    "Provisional; insufficient "
-                    "supply evidence."
-                )
+                suggested_title=st["intake"]["role"]
             )
 
         if not n:
@@ -719,11 +757,7 @@ def build(llm=None, jobs_tool=None, store=None):
                     "No relevant postings were verified. "
                     "No market conclusions can be drawn."
                 ),
-                suggested_title=st["intake"]["role"],
-                outlook="Competitive",
-                reason=(
-                    "Insufficient evidence to classify."
-                )
+                suggested_title=st["intake"]["role"]
             )
 
         # -------------------------------------------------
@@ -814,6 +848,8 @@ def build(llm=None, jobs_tool=None, store=None):
                     "errors", []
                 ),
 
+                "tool_trace": st.get("tool_trace", []),
+
                 "target_met": (
                     n >= st["plan"]["target"]
                 ),
@@ -824,8 +860,8 @@ def build(llm=None, jobs_tool=None, store=None):
                     "missing; explicit hourly/monthly "
                     "periods annualized; predicted and "
                     "incomplete salaries excluded. "
-                    "Outlook is directional; "
-                    "no supply data."
+                    "Outlook is Undetermined because no candidate supply data is available; "
+                    "this intentionally differs from the three assessment categories."
                 )
             },
 

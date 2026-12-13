@@ -2,12 +2,21 @@
 
 ### Human-in-the-Loop AI Agent for Talent Market Intelligence
 
+## Live Application
+
+[Launch TalentScout AI](https://talentscout-ai-ttgihqwkyhavap282wylqv.streamlit.app/)
+
+[![Open in Streamlit](https://static.streamlit.io/badges/streamlit_badge_black_white.svg)](https://talentscout-ai-ttgihqwkyhavap282wylqv.streamlit.app/)
+
+Hosted on Streamlit Community Cloud. Live analysis depends on API availability and provider quotas.
+
+
 ![Python](https://img.shields.io/badge/Python-3.11%20%7C%203.12-blue)
 ![LangGraph](https://img.shields.io/badge/LangGraph-Agentic_AI-green)
 ![LangChain](https://img.shields.io/badge/LangChain-LLM_Framework-orange)
 ![Groq](https://img.shields.io/badge/Groq-GPT_OSS-red)
 ![Streamlit](https://img.shields.io/badge/Streamlit-Dashboard-FF4B4B)
-![Tests](https://img.shields.io/badge/Tests-9%2F9_Passed-brightgreen)
+![Tests](https://img.shields.io/badge/Tests-11%2F11_Passed-brightgreen)
 ![Version](https://img.shields.io/badge/Version-2.1-blueviolet)
 
 ## 📌 Project Overview
@@ -95,7 +104,7 @@ The workflow uses LangGraph state management and
 interrupt/resume mechanisms to support human
 interaction during agent execution.
 
-Search broadening is limited to two retries. The fetch node directly invokes the Adzuna tool using the approved plan; it does not require an additional LLM tool-selection call. Analysis stops safely if the provider quota prevents further verification.
+Search broadening is limited to two retries. The fetch node supports model-bound Adzuna tool selection, argument validation against the approved search plan, and direct fallback execution. Analysis stops safely if the provider quota prevents further verification.
 
 ## 🛠️ Technology Stack
 
@@ -125,7 +134,8 @@ TalentScout-AI/
 │
 ├── tests/
 │   ├── test_market.py
-│   └── test_extra.py
+│   ├── test_extra.py
+│   └── test_agent.py
 │
 ├── screenshots/
 │   ├── 01_homepage.png
@@ -376,6 +386,9 @@ The application includes mechanisms for:
 - Evidence-target warnings
 - Confidence indicators
 - Execution error tracking
+- Search tool argument validation
+- Narrative schema defaults and fallback handling
+- Safe empty-result report generation
 
 Unverified postings are excluded when analysis
 cannot be completed.
@@ -404,17 +417,25 @@ python -m pytest tests/ -v
 | Skills and salary analysis | PASS |
 | Predicted salary exclusion | PASS |
 | Confidence classification | PASS |
+| Narrative fallback validation | PASS |
+| Narrative empty-result validation | PASS |
 
 ```text
-9 passed
+11 passed
 ```
 
-All nine unit tests passed during local execution
+All eleven unit tests passed during local execution
 using Python 3.12.7 on macOS.
 
-These tests cover market analytics and data
-processing. They do not constitute comprehensive
-end-to-end or live API integration testing.
+These tests cover market analytics, data processing
+and Narrative schema regression cases.
+
+Manual local testing also demonstrated live API
+integration, human clarification, workflow resumption
+and report generation.
+
+Comprehensive automated graph integration testing
+remains future work.
 
 Detailed results are available in
 [test-results.txt](test-results.txt).
@@ -451,6 +472,8 @@ using or publishing generated reports.
 
 - Retrieved postings do not represent total market vacancies.
 - Candidate supply data is not available.
+- Hiring outlook is reported as Undetermined rather than assigning an unsupported difficulty category.
+- Search retries advance pagination while preserving the approved search window.
 - Salary disclosure may be limited.
 - Missing salary periods are assumed to be annual.
 - Currency conversion is not implemented.
@@ -469,7 +492,9 @@ using or publishing generated reports.
 - Historical hiring trend analysis
 - Multi-location market comparison
 - PDF report generation
-- Cloud deployment
+- Automated search-window and pagination regression tests
+- Comprehensive graph integration tests
+- Production deployment monitoring
 
 ## 📚 Additional Documentation
 
