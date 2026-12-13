@@ -1,0 +1,359 @@
+{
+  "summary": "15 relevant postings verified; 15 posted within 30 days. Median advertised annual salary midpoint: INR 1,025,000 (n=2). Job postings do not measure candidate supply.",
+  "insights": [
+    {
+      "finding": "Relevant postings: 15; recent within 30 days: 15; employers: [('Smiths Detection', 1), ('Eurofins GSC IT DC', 1), ('India’s first online school', 1), ('MiQ', 1), ('Scripbox', 1), ('Stanley Black and Decker', 1), ('Labcorp', 1), ('Sattva Consulting', 1), ('WLEN WorldJobs LLP', 1), ('Schneider Electric', 1)]",
+      "confidence": "Medium",
+      "evidence_count": 15
+    },
+    {
+      "finding": "Annual INR salary midpoint median: 1025000.0; middle 50%: [812500.0, 1237500.0]; disclosure: 13.3%",
+      "confidence": "Low",
+      "evidence_count": 2
+    },
+    {
+      "finding": "Skills: [('analytics', 3), ('reporting', 3), ('data governance', 2), ('data architecture', 2), ('data quality', 2), ('power bi', 1), ('dax', 1), ('sql', 1), ('power query', 1), ('data science projects', 1), ('data pipelines', 1), ('dashboards', 1), ('commodity teams', 1), ('engineering', 1), ('operations', 1)]",
+      "confidence": "Medium",
+      "evidence_count": 15
+    }
+  ],
+  "recommendations": {
+    "title": "Data Analytics Engineer",
+    "salary_band": null,
+    "currency": "INR",
+    "period": "annual",
+    "skills": [
+      "analytics",
+      "reporting",
+      "data governance",
+      "data architecture",
+      "data quality"
+    ]
+  },
+  "hiring_outlook": "Undetermined",
+  "outlook_reason": "Job advertisements indicate demand, not candidate supply; hiring difficulty cannot be established from this sample.",
+  "run_notes": {
+    "questions": [],
+    "answers": [],
+    "postings_analysed": 50,
+    "relevant_postings": 15,
+    "analysis_blocked": false,
+    "retries": 0,
+    "errors": [],
+    "tool_trace": [
+      {
+        "round": 0,
+        "mode": "model",
+        "selected_calls": 1,
+        "reason": null
+      },
+      {
+        "round": 0,
+        "mode": "model",
+        "params": {
+          "title": "Data Analyst",
+          "location": "Bangalore",
+          "country": "in",
+          "days": 30,
+          "page": 1
+        },
+        "status": "success",
+        "rows": 50
+      }
+    ],
+    "target_met": true,
+    "assumptions": "Adzuna salary bounds assumed annual local currency when period missing; explicit hourly/monthly periods annualized; predicted and incomplete salaries excluded. Outlook is Undetermined because no candidate supply data is available; this intentionally differs from the three assessment categories."
+  },
+  "evidence": [
+    {
+      "id": "5983734064",
+      "title": "Data Analyst",
+      "company": "Smiths Detection",
+      "location": "Bangalore, Karnataka",
+      "description": "Job Description Duties: Power BI Development Develop interactive, user-friendly dashboards and reports in Power BI Build effective data models using DAX and Power Query Maintain version control and documentation of dashboards Maintain / Troubleshoot existing Power BI reports/dashboards and making necessary arrangements for data refresh as per required frequencies. SQL & Data Handling Write and optimize SQL queries for data extraction, transformation, and validation Perform data validation and q…",
+      "created": "2026-12-01T07:05:49Z",
+      "salary_min": null,
+      "salary_max": null,
+      "salary_period": "annual",
+      "currency": "INR",
+      "salary_is_predicted": false,
+      "url": "https://www.adzuna.in/details/5983734064?utm_medium=api&utm_source=b9698770",
+      "skills": [
+        "Power BI",
+        "DAX",
+        "Power Query",
+        "SQL"
+      ]
+    },
+    {
+      "id": "5969568911",
+      "title": "Data Analyst",
+      "company": "Eurofins GSC IT DC",
+      "location": "Bangalore, Karnataka",
+      "description": "Job Description About Eurofins IT Solutions India Pvt Ltd Eurofins IT Solutions India Pvt Ltd (A CMMI Level 3 Company) is a 100% full owned subsidiary of Eurofins. This young captive centre located in Bangalore was established in 2012 to be the largest IT Solutions group within Eurofins to cater to all the internal IT business needs. The primary focus of the IT Solutions group is to develop the next generation LIMS (Lab Information Management System), customer portals, e-commerce solutions, ERP…",
+      "created": "2026-11-18T06:48:50Z",
+      "salary_min": null,
+      "salary_max": null,
+      "salary_period": "annual",
+      "currency": "INR",
+      "salary_is_predicted": false,
+      "url": "https://www.adzuna.in/details/5969568911?utm_medium=api&utm_source=b9698770",
+      "skills": []
+    },
+    {
+      "id": "5989783492",
+      "title": "Data Analyst",
+      "company": "India’s first online school",
+      "location": "Bangalore, Karnataka",
+      "description": "Job Title: Data Analyst Location: Onsite - Bengaluru, Karnataka Employment Type: Full-Time Experience: 2-4 years in a data analyst role About Us 21K School is an India-born, globally oriented online school delivering personalised and technology-enabled education to 7,500 students across 70 countries. We believe quality education should not be constrained by geography. Our model brings together academic excellence, innovative technology, and strong parent engagement to create a flexible, learner…",
+      "created": "2026-12-04T22:07:50Z",
+      "salary_min": null,
+      "salary_max": null,
+      "salary_period": "annual",
+      "currency": "INR",
+      "salary_is_predicted": false,
+      "url": "https://www.adzuna.in/details/5989783492?utm_medium=api&utm_source=b9698770",
+      "skills": []
+    },
+    {
+      "id": "5996252513",
+      "title": "Data Analyst II",
+      "company": "MiQ",
+      "location": "Bangalore, Karnataka",
+      "description": "Job Description Role: Data Analyst II - PDS Location: Bengaluru What you’ll do We’re MiQ, a global programmatic media partner for marketers and agencies. Our people are at the heart of everything we do, so you will be too. No matter the role or the location, we’re all united in the vision to lead the programmatic industry and make it better. As a Data Analyst II in our data science department, you’ll have the chance to: ● Be a part of execution of Data science projects and a key player in promo…",
+      "created": "2026-12-09T22:13:58Z",
+      "salary_min": null,
+      "salary_max": null,
+      "salary_period": "annual",
+      "currency": "INR",
+      "salary_is_predicted": false,
+      "url": "https://www.adzuna.in/details/5996252513?utm_medium=api&utm_source=b9698770",
+      "skills": [
+        "Data science projects"
+      ]
+    },
+    {
+      "id": "5997996462",
+      "title": "Senior Data Analyst",
+      "company": "Scripbox",
+      "location": "Richmond Town, Bangalore",
+      "description": "Senior Data Analyst Job Title: Senior Data Analyst Experience Required: 5 to 8 years Location: Bangalore Job Type: Full-time We are seeking a highly skilled and detail-oriented Senior Data Analyst with 5-8 years of experience to join our team in Bangalore. This full-time role is crucial for our data-driven decision-making processes, where you will be instrumental in developing data pipelines, building insightful dashboards, and delivering actionable insights. You will also contribute to the dev…",
+      "created": "2026-12-10T20:50:04Z",
+      "salary_min": 1100000,
+      "salary_max": 1800000,
+      "salary_period": "annual",
+      "currency": "INR",
+      "salary_is_predicted": false,
+      "url": "https://www.adzuna.in/details/5997996462?utm_medium=api&utm_source=b9698770",
+      "skills": [
+        "data pipelines",
+        "dashboards"
+      ]
+    },
+    {
+      "id": "6000814523",
+      "title": "Sr. Data Analyst",
+      "company": "Stanley Black and Decker",
+      "location": "Koramangala, Bangalore",
+      "description": "Pune, Pune District, Maharashtra, India Koramangala, Bengaluru South, Bangalore Urban District, Karnataka, India Full time REQ-1000053778 POSITION SUMMARY The Directed Buy Sr Analyst leads and executes directed buy programs across the supply chain, ensuring alignment between OEM/brand requirements, supplier capabilities, and internal procurement strategies. This role is the primary liaison between commodity teams, engineering, operations, and external suppliers - driving cost, quality, and deli…",
+      "created": "2026-12-12T12:47:34Z",
+      "salary_min": null,
+      "salary_max": null,
+      "salary_period": "annual",
+      "currency": "INR",
+      "salary_is_predicted": false,
+      "url": "https://www.adzuna.in/details/6000814523?utm_medium=api&utm_source=b9698770",
+      "skills": [
+        "directed buy programs",
+        "supply chain",
+        "OEM/brand requirements",
+        "supplier capabilities",
+        "internal procurement strategies",
+        "commodity teams",
+        "engineering",
+        "operations",
+        "external suppliers",
+        "cost",
+        "quality"
+      ]
+    },
+    {
+      "id": "6000805333",
+      "title": "Clinical Data Analyst II",
+      "company": "Labcorp",
+      "location": "Bangalore, Karnataka",
+      "description": "Labcorp is seeking a Clinical Data Analyst II to join our team at Yeshwantpur in Bengaluru, Karnataka Work Schedule Rotational Shift PM: 02:00 PM - 11:00 PM Night: 06:00PM - 03:00 AM The Clinical Data Analyst II is responsible for managing the end-to-end resolution of data discrepancies between clients (Sponsors, CROs, and Investigators) and Labcorp databases. This role partners closely with clients to understand their data management needs, develop and implement study-specific data cleaning st…",
+      "created": "2026-12-12T12:46:18Z",
+      "salary_min": null,
+      "salary_max": null,
+      "salary_period": "annual",
+      "currency": "INR",
+      "salary_is_predicted": false,
+      "url": "https://www.adzuna.in/details/6000805333?utm_medium=api&utm_source=b9698770",
+      "skills": [
+        "data discrepancies",
+        "clients",
+        "Sponsors",
+        "CROs",
+        "Investigators",
+        "Labcorp databases",
+        "data management",
+        "study-specific data cleaning",
+        "end-to-end resolution"
+      ]
+    },
+    {
+      "id": "5993508417",
+      "title": "Data Analyst-IDI-CSR COE",
+      "company": "Sattva Consulting",
+      "location": "Bangalore, Karnataka",
+      "description": "Position: Data Analyst - IDI Location: Bengaluru About Sattva We Partner to deliver social impact at scale Sattva Consulting is a global impact consulting firm from India. Since 2009 we have been engaging with communities, business and government to achieve societal impact at scale. We believe that Civil society, Business and Government all have a critical role to play in building an equitable and sustainable world, and we actively partner with all stakeholders to enable impact through our advi…",
+      "created": "2026-12-07T22:08:56Z",
+      "salary_min": null,
+      "salary_max": null,
+      "salary_period": "annual",
+      "currency": "INR",
+      "salary_is_predicted": false,
+      "url": "https://www.adzuna.in/details/5993508417?utm_medium=api&utm_source=b9698770",
+      "skills": []
+    },
+    {
+      "id": "5967974292",
+      "title": "Business Analyst Data Analyst JobID JC0015828",
+      "company": "WLEN WorldJobs LLP",
+      "location": "Bangalore, Karnataka",
+      "description": "Job location : Bangalore Job Type: Full-Time Job Description: We are looking for a Technical Business Analyst with experience in Azure cloud technologies. In this role, you will play a pivotal role in shaping our digital transformation initiatives, ensuring that our operations leverage the full potential of Azure cloud services. You will collaborate with various stakeholders to analyze, define, and execute strategic projects aimed at enhancing our services and achieving operational excellence. …",
+      "created": "2026-11-16T22:16:20Z",
+      "salary_min": 600000,
+      "salary_max": 600000,
+      "salary_period": "annual",
+      "currency": "INR",
+      "salary_is_predicted": false,
+      "url": "https://www.adzuna.in/details/5967974292?utm_medium=api&utm_source=b9698770",
+      "skills": [
+        "Azure cloud technologies"
+      ]
+    },
+    {
+      "id": "5996926719",
+      "title": "Lead, Digital Governance and IT Data Analyst",
+      "company": "Schneider Electric",
+      "location": "Bangalore, Karnataka",
+      "description": "Senior Analyst, IT Portfolio Management & Governance Function: IT Portfolio Management Office (PMO) Level: Senior Analyst Focus: Portfolio Governance, Process Compliance, Reporting & Analytics About the Role We are seeking an experienced and proactive Senior Analyst, IT Portfolio Management & Governance to support the effective oversight, governance and performance management of our enterprise IT portfolio. The role will ensure portfolio processes are consistently followed, maintain accurate po…",
+      "created": "2026-12-10T09:55:36Z",
+      "salary_min": null,
+      "salary_max": null,
+      "salary_period": "annual",
+      "currency": "INR",
+      "salary_is_predicted": false,
+      "url": "https://www.adzuna.in/details/5996926719?utm_medium=api&utm_source=b9698770",
+      "skills": [
+        "Portfolio Governance",
+        "Process Compliance",
+        "Reporting",
+        "Analytics",
+        "IT Portfolio Management"
+      ]
+    },
+    {
+      "id": "5972595057",
+      "title": "Data Analyst and Auditor Support - Environment Health and Safety",
+      "company": "3M",
+      "location": "Bangalore, Karnataka",
+      "description": "On-site IN, BANGALORE Full time R01173875 3M has a long-standing reputation as a company committed to innovation. We provide the freedom to explore and encourage curiosity and creativity. We gain new insight from diverse thinking, and take risks on new ideas. Here, you can apply your talent in bold ways that matter. Job Description: Data Analyst and Auditor Support - Environment Health and Safety Collaborate with Innovative 3Mers Around the World Choosing where to start and grow your career has…",
+      "created": "2026-11-20T12:35:39Z",
+      "salary_min": null,
+      "salary_max": null,
+      "salary_period": "annual",
+      "currency": "INR",
+      "salary_is_predicted": false,
+      "url": "https://www.adzuna.in/details/5972595057?utm_medium=api&utm_source=b9698770",
+      "skills": []
+    },
+    {
+      "id": "5987835937",
+      "title": "Data Management Analyst",
+      "company": "Weekday AI",
+      "location": "Bangalore, Karnataka",
+      "description": "This role is for one of Weekday’s clients Min Experience: 5 years Location: Bengaluru, Karnataka, India JobType: full-time This role is part of the Enterprise Data organization and is primarily focused on the overarching governance and architecture of all data across the enterprise. This position leads Bank initiatives that improve enterprise data quality, governance, reporting, and analytics at an advanced level of ability and technical expertise. Drives positive change across the Bank through…",
+      "created": "2026-12-03T18:19:12Z",
+      "salary_min": null,
+      "salary_max": null,
+      "salary_period": "annual",
+      "currency": "INR",
+      "salary_is_predicted": false,
+      "url": "https://www.adzuna.in/details/5987835937?utm_medium=api&utm_source=b9698770",
+      "skills": [
+        "data governance",
+        "data architecture",
+        "data quality",
+        "reporting",
+        "analytics"
+      ]
+    },
+    {
+      "id": "5986479610",
+      "title": "Data Visualization - Analyst",
+      "company": "JPMorganChase",
+      "location": "Bangalore, Karnataka",
+      "description": "Description You are a strategic thinker passionate about driving solutions in Data Visualization. You have found the right team. As a Data Visualization Specialist within the Business Management Analytics and Reporting team in Commercial Banking, you will own the full lifecycle of visualization and conversational analytics products from problem framing and data modeling to experience design, deployment, and adoption. You will partner closely with Sales, Finance, Product, Data Engineering, and p…",
+      "created": "2026-12-02T22:25:57Z",
+      "salary_min": null,
+      "salary_max": null,
+      "salary_period": "annual",
+      "currency": "INR",
+      "salary_is_predicted": false,
+      "url": "https://www.adzuna.in/details/5986479610?utm_medium=api&utm_source=b9698770",
+      "skills": [
+        "Data Visualization",
+        "Conversational Analytics",
+        "Data Modeling",
+        "Experience Design",
+        "Deployment",
+        "Problem Framing",
+        "Data Engineering"
+      ]
+    },
+    {
+      "id": "5989786317",
+      "title": "Data Management Analyst",
+      "company": "Weekday",
+      "location": "Bangalore, Karnataka",
+      "description": "This role is for one of our clients Seniority level: Mid-Senior Level Min Experience: 5 years Location: Bengaluru, Karnataka, India JobType: full-time ₹12,00,000 - ₹18,00,000 a year This role is part of the Enterprise Data organization and is primarily focused on the overarching governance and architecture of all data across the enterprise. This position leads Bank initiatives that improve enterprise data quality, governance, reporting, and analytics at an advanced level of ability and technica…",
+      "created": "2026-12-04T22:10:07Z",
+      "salary_min": null,
+      "salary_max": null,
+      "salary_period": "annual",
+      "currency": "INR",
+      "salary_is_predicted": false,
+      "url": "https://www.adzuna.in/details/5989786317?utm_medium=api&utm_source=b9698770",
+      "skills": [
+        "data governance",
+        "data architecture",
+        "data quality",
+        "reporting",
+        "analytics"
+      ]
+    },
+    {
+      "id": "5965395340",
+      "title": "Sr. Data Research Analyst II",
+      "company": "RELX INC",
+      "location": "Bangalore, Karnataka",
+      "description": "India-Bengaluru (Helios Business Park) Gurgaon Chennai Full time R120501 Senior Data Research Analyst II As a Data Discovery and Enrichment Expert II, you will operate at the intersection of data, AI, and domain knowledge. You will take ownership of complex data initiatives end-to-end, contribute to shaping how the team leverages AI and data science methods, and work closely with product and customer stakeholders to drive meaningful outcomes. This role is for someone with an execution mindset w…",
+      "created": "2026-11-14T12:32:14Z",
+      "salary_min": null,
+      "salary_max": null,
+      "salary_period": "annual",
+      "currency": "INR",
+      "salary_is_predicted": false,
+      "url": "https://www.adzuna.in/details/5965395340?utm_medium=api&utm_source=b9698770",
+      "skills": [
+        "Data Discovery",
+        "Data Enrichment",
+        "AI",
+        "Data Science"
+      ]
+    }
+  ]
+}
